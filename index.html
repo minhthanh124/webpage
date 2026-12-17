@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Minh Thanh Nguyen | Trustworthy AI & Computer Vision Portfolio</title>
+  <meta name="description" content="Minh Thanh Nguyen — PhD candidate at the University of Twente working on uncertainty quantification, calibration and trustworthy computer vision. Former AI engineer at Bosch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --blue: #2563eb;
+      --teal: #14b8a6;
+      --chip-bg: #eaf0ff;
+      --chip-text: #1d4ed8;
+      --radius: 24px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 500px at 15% -10%, #dfe7ff 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, #d7f5f1 0%, transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--blue); }
+
+    /* ---------- Header / nav ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(245, 247, 251, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; font-size: 1.05rem; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center;
+      color: #fff; font-weight: 800; font-size: 1rem;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 9px 15px; border-radius: 999px;
+      font-weight: 600; font-size: 0.93rem; color: var(--soft);
+      transition: background .2s, color .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: #eef2ff; }
+    .nav-links a.active { color: var(--text); background: #e0e8ff; }
+    .menu-btn { display: none; background: none; border: 0; font-size: 1.4rem; color: var(--text); cursor: pointer; }
+
+    /* ---------- Layout ---------- */
+    main { max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 20px 60px; flex: 1; }
+    section.page { display: none; animation: fade .35s ease; }
+    section.page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(1.8rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; }
+    .section-head p { color: var(--soft); font-size: 1.05rem; margin-top: 4px; }
+    h3.sub { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin: 36px 0 16px; }
+
+    .chip {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: var(--chip-bg); color: var(--chip-text);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ---------- Home ---------- */
+    .hero { display: grid; grid-template-columns: 1.55fr 1fr; gap: 36px; align-items: start; }
+    .hero-main { padding: 44px; }
+    .hero-main .chip { font-size: 0.85rem; padding: 7px 14px; }
+    .hero-main h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem); line-height: 1.08;
+      letter-spacing: -0.045em; font-weight: 800; margin: 22px 0 24px;
+    }
+    .grad { background: linear-gradient(90deg, var(--blue), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-main p { color: var(--muted); font-size: 1.07rem; margin-bottom: 16px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+      border: 1px solid var(--line); background: #fff; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--text); }
+    .btn.primary { background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; border: 0; }
+    .btn.primary:hover { color: #fff; }
+
+    .profile { position: sticky; top: 100px; }
+    .photo {
+      width: 100%; max-width: 240px; aspect-ratio: 620 / 797; border-radius: 18px;
+      background: linear-gradient(135deg, #dbe4ff, #ccf3ee);
+      display: grid; place-items: center; font-size: 3.4rem; font-weight: 800; color: #fff;
+      overflow: hidden;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .profile h2 { font-size: 1.55rem; font-weight: 800; margin-top: 22px; letter-spacing: -0.02em; }
+    .profile .role { font-weight: 700; margin-top: 10px; line-height: 1.5; }
+    .profile h3 { font-size: 1.2rem; font-weight: 800; margin: 24px 0 10px; }
+    .contact-list { list-style: none; display: grid; gap: 10px; }
+    .contact-list li { display: flex; align-items: center; gap: 10px; color: var(--text); }
+    .contact-list i { width: 18px; text-align: center; color: var(--text); }
+
+    .interest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .interest { padding: 24px; }
+    .interest .ico {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #e0e8ff, #d5f5f0); color: var(--blue); font-size: 1.1rem; margin-bottom: 14px;
+    }
+    .interest h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .interest p { color: var(--muted); font-size: 0.95rem; }
+
+    /* ---------- Projects ---------- */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project { padding: 24px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .project:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1); }
+    .thumb {
+      height: 170px; border-radius: 16px; margin-bottom: 18px; overflow: hidden;
+      display: grid; place-items: center; color: #fff; font-size: 3rem; position: relative;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb .badge {
+      position: absolute; top: 12px; left: 12px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(255,255,255,0.92); color: var(--text); padding: 4px 10px; border-radius: 999px;
+    }
+    .project h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+    .links { margin: 8px 0 6px; font-size: 0.98rem; color: var(--text); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .links .sep { color: var(--soft); }
+    .project p { color: var(--muted); font-size: 0.96rem; margin: 6px 0 16px; flex: 1; }
+
+    /* ---------- Experience / Education ---------- */
+    .stack { display: grid; gap: 18px; }
+    .xp { padding: 26px 28px; }
+    .xp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .xp h3 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
+    .xp h3 a i { font-size: 0.85rem; margin-left: 4px; }
+    .date { color: var(--soft); font-weight: 700; font-size: 0.88rem; white-space: nowrap; }
+    .place { color: var(--soft); margin: 6px 0 10px; }
+    .xp .topic { font-weight: 600; margin-bottom: 8px; }
+    .xp ul { padding-left: 20px; color: var(--muted); }
+    .xp li { margin: 4px 0; }
+    .xp .chips { margin-top: 14px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .skill { padding: 24px; }
+    .skill h4 { font-size: 1.02rem; font-weight: 800; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+    .skill h4 i { color: var(--blue); }
+
+    /* ---------- Awards ---------- */
+    .award { padding: 24px 28px; }
+    .award h3 { font-size: 1.12rem; font-weight: 800; }
+    .award .org { color: var(--soft); font-weight: 600; font-size: 0.92rem; margin-top: 2px; }
+    .award p { color: var(--muted); margin: 8px 0 10px; }
+    .award .date { display: block; }
+
+    /* ---------- Contact ---------- */
+    .contact-card { padding: 44px; text-align: center; }
+    .contact-card h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; }
+    .contact-card p { color: var(--muted); max-width: 620px; margin: 12px auto 26px; font-size: 1.05rem; }
+    .contact-card .hero-actions { justify-content: center; }
+
+    footer { text-align: center; color: var(--soft); font-size: 0.9rem; padding: 26px 20px 34px; border-top: 1px solid var(--line); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+      .profile { position: static; order: -1; }
+    }
+    @media (max-width: 860px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; left: 12px; right: 12px;
+        flex-direction: column; background: #fff; padding: 10px; border-radius: 18px;
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-main, .contact-card { padding: 28px 22px; }
+      .xp, .award { padding: 22px; }
+      main { padding-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <a href="#home" class="brand" aria-label="Homepage">
+      <span class="logo">MT</span>
+      <span>Minh Thanh Nguyen</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education &amp; Skills</a>
+      <a href="#awards">Honors &amp; Awards</a>
+      <a href="assets/Minh_Thanh_Nguyen_CV.pdf" target="_blank" rel="noopener" data-external>Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <section id="home" class="page">
+    <div class="hero">
+      <div class="card hero-main">
+        <span class="chip">AI Researcher · Computer Vision Engineer · Embedded &amp; Edge AI</span>
+        <h1>Building <span class="grad">trustworthy AI and computer vision systems</span> that know when they can be relied on.</h1>
+        <p>Hi, I'm Minh Thanh Nguyen, a PhD candidate in the Pervasive Systems group at the University of Twente. I explore advanced AI techniques that make models more trustworthy and reliable, especially in computer vision.</p>
+        <p>My PhD research looks at uncertainty quantification, attribution and calibration in deep neural networks. I study how environmental noise, measurement errors and random model initialization travel through network layers, then design calibration strategies that make models more robust in real industrial settings, such as video-based invisible vibration tracking.</p>
+        <p>Before research, I spent four years at Bosch Global Software Technologies, where I built and deployed real-time driver behaviour and drowsiness detection on edge devices. My project won the Bosch Hackathon 2022. I also have a solid background in automotive software engineering, with hands-on experience in the Android Open Source Project, native hardware abstraction layers and Android frameworks.</p>
+        <p>As a teaching assistant for Internet of Things, Cyber-Physical Systems and Intelligent Embedded Systems, I design course materials, prepare tutorials and help supervise theses.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects"><i class="fa-solid fa-rocket"></i> View projects</a>
+          <a class="btn" href="assets/Minh_Thanh_Nguyen_CV.pdf" target="_blank" rel="noopener" data-external><i class="fa-regular fa-file-pdf"></i> Download CV</a>
+          <a class="btn" href="#contact"><i class="fa-regular fa-envelope"></i> Get in touch</a>
+        </div>
+      </div>
+
+      <aside class="profile">
+        <div class="photo" id="photo">
+          <!-- Put your photo at assets/profile.jpg. If it is missing, initials are shown instead. -->
+          <img src="assets/profile_pic.JPG" alt="Minh Thanh Nguyen" onerror="this.parentElement.textContent='MT'" />
+        </div>
+        <h2>Minh Thanh Nguyen</h2>
+        <p class="role">PhD Candidate in Trustworthy AI / Computer Vision Engineer / Former AI Engineer at Bosch</p>
+        <h3>Contact</h3>
+        <ul class="contact-list" id="contact-list"></ul>
+      </aside>
+    </div>
+
+    <h3 class="sub">Research Interests</h3>
+    <div class="interest-grid">
+      <div class="card interest">
+        <div class="ico"><i class="fa-solid fa-chart-area"></i></div>
+        <h4>Uncertainty Quantification</h4>
+        <p>Estimating when a model's prediction can be trusted, and when it should defer to a human.</p>
+      </div>
+      <div class="card interest">
+        <div class="ico"><i class="fa-solid fa-diagram-project"></i></div>
+        <h4>Uncertainty Propagation &amp; Attribution</h4>
+        <p>Tracing how noise and errors flow and grow through network layers and components.</p>
+      </div>
+      <div class="card interest">
+        <div class="ico"><i class="fa-solid fa-sliders"></i></div>
+        <h4>Calibration &amp; Learning with Noisy Labels</h4>
+        <p>Targeted calibration and loss design for robust models trained on imperfect real-world data.</p>
+      </div>
+      <div class="card interest">
+        <div class="ico"><i class="fa-solid fa-microchip"></i></div>
+        <h4>Computer Vision on the Edge</h4>
+        <p>Video understanding, keypoint tracking and real-time deployment on embedded hardware.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects" class="page">
+    <div class="section-head">
+      <h2>Selected Projects</h2>
+      <p>Research and engineering work in trustworthy AI, explainability, computer vision and edge deployment.</p>
+    </div>
+    <div class="grid" id="project-grid"></div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience" class="page">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <p>A path from embedded systems and automotive AI in industry to research on reliable deep learning.</p>
+    </div>
+    <div class="stack" id="xp-list"></div>
+  </section>
+
+  <!-- ===================== EDUCATION & SKILLS ===================== -->
+  <section id="education" class="page">
+    <div class="section-head">
+      <h2>Education &amp; Skills</h2>
+      <p>Academic background and the tools I use every day.</p>
+    </div>
+    <div class="stack" id="edu-list"></div>
+
+    <h3 class="sub">Technical Skills</h3>
+    <div class="skills-grid" id="skills-grid"></div>
+  </section>
+
+  <!-- ===================== AWARDS ===================== -->
+  <section id="awards" class="page">
+    <div class="section-head">
+      <h2>Honors &amp; Awards</h2>
+      <p>Recognitions along the way.</p>
+    </div>
+    <div class="stack" id="award-list"></div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="page">
+    <div class="card contact-card">
+      <h2>Let's work together</h2>
+      <p>I'm open to roles in AI research and engineering, computer vision and trustworthy or edge AI. I'm happy to talk about research collaborations, industry positions or interesting problems.</p>
+      <div class="hero-actions" id="contact-buttons"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Minh Thanh Nguyen. Built for Trustworthy AI, Computer Vision, and Edge AI.
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE. Everything below is plain data.
+   Leave a link as "" to hide it.
+   ===================================================================== */
+
+const CONTACT = {
+  email:    "minhthanhnguyen.12041996@gmail.com",
+  linkedin: "https://www.linkedin.com/in/thanh-nguyen-minh-6226ab16a/",
+  github:   "https://github.com/minhthanh124",
+  scholar:  "",   // e.g. "https://scholar.google.com/citations?user=XXXX"
+  website:  "",   // e.g. "https://your-username.github.io/"
+  location: "Hengelo, Netherlands",
+  cv:       "assets/Minh_Thanh_Nguyen_CV.pdf"
+};
+
+/* image: put a file in assets/ (e.g. "assets/drowsiness.jpg"), or leave "" to use the gradient icon.
+   links: [{label, url, icon}]; icon is a Font Awesome class. */
+const PROJECTS = [
+  {
+    title: "Shrink at the Source: Learning with Real Label Noise",
+    badge: "Paper submission",
+    icon: "fa-solid fa-filter",
+    colors: ["#2563eb", "#14b8a6"],
+    image: "",
+    links: [],
+    desc: "Found a new effect, 'noisy-label memorization rerouting', by freezing CNN blocks and tracking how noisy labels are memorized across layers. Designed a loss based on gradient signal-to-noise shrinkage that adaptively reweights samples, giving clean samples more weight and pulling mislabeled samples back towards earlier predictions.",
+    tags: ["Label Noise", "Loss Design", "CNN", "PyTorch"]
+  },
+  {
+    title: "Uncertainty Quantification & Calibration for Video-based Vibration Tracking",
+    badge: "PhD research",
+    icon: "fa-solid fa-wave-square",
+    colors: ["#4f46e5", "#06b6d4"],
+    image: "",
+    links: [],
+    desc: "An efficient and adaptive framework for quantifying, attributing and calibrating uncertainty in video-based invisible vibration tracking. It identifies where uncertainty comes from and how it grows, so models can signal when their output should be trusted in industrial monitoring.",
+    tags: ["Uncertainty Quantification", "Calibration", "Video Tracking", "Trustworthy AI"]
+  },
+  {
+    title: "iXAI: Web Platform for Simplified AI Explainability",
+    badge: "Internship thesis",
+    icon: "fa-solid fa-magnifying-glass-chart",
+    colors: ["#7c3aed", "#2563eb"],
+    image: "",
+    links: [],
+    desc: "Built a flexible XAI abstraction layer that brings SHAP and Grad-CAM to different architectures, tasks and data types. Users can upload their own datasets and models to explain image classification and segmentation, text classification and generation, and time-series predictions. LLMs then write human-friendly summaries of the explanations.",
+    tags: ["XAI", "SHAP", "Grad-CAM", "Django", "React Native", "LLM"]
+  },
+  {
+    title: "Few-shot Object Keypoint Tracking with TransPose & MAML",
+    badge: "Research project",
+    icon: "fa-solid fa-crosshairs",
+    colors: ["#0891b2", "#22c55e"],
+    image: "",
+    links: [],
+    desc: "Built an adaptive Android app for tracking how object keypoints move. It combines the Transformer-based TransPose model with MAML meta-learning, so it can adapt to unseen objects from only a few samples. I evaluated detection accuracy, tracking performance and inference efficiency on both images and video.",
+    tags: ["Transformer", "Meta-Learning", "Keypoints", "Android"]
+  },
+  {
+    title: "Real-Time Driver Behavior Recognition & Drowsiness Detection",
+    badge: "Bosch · Hackathon winner",
+    icon: "fa-solid fa-car-side",
+    colors: ["#ea580c", "#e11d48"],
+    image: "",
+    links: [],
+    desc: "Built a diverse in-cabin video dataset covering day and night, masks, glasses and hats. I trained a Temporal Shift Module model and deployed it on an NVIDIA Jetson Nano. It recognizes sleeping, eating, phone use and distraction with about 87% accuracy and raises real-time alerts.",
+    tags: ["TSM", "Video Understanding", "Edge AI", "Jetson Nano", "OpenCV"]
+  },
+  {
+    title: "ECG-based Cardiac Health Diagnosis",
+    badge: "Internship",
+    icon: "fa-solid fa-heart-pulse",
+    colors: ["#db2777", "#9333ea"],
+    image: "",
+    links: [],
+    desc: "Implemented the Pan-Tompkins algorithm for QRS and R-peak detection and extracted cardiac features. I then trained an LSTM network on temporal ECG patterns to classify cardiac conditions automatically.",
+    tags: ["Signal Processing", "LSTM", "Healthcare AI", "MATLAB"]
+  }
+];
+
+const EXPERIENCE = [
+  {
+    role: "PhD Candidate", org: "Pervasive Systems Group, University of Twente", url: "https://www.utwente.nl/en/eemcs/ps/",
+    date: "09/2025 – Present", place: "Enschede, Netherlands",
+    topic: "Efficient and Adaptive Uncertainty Quantification and Calibration for Video-based Invisible Vibration Tracking",
+    bullets: [
+      "Research on uncertainty quantification, attribution and propagation during neural network training and inference.",
+      "Study how environmental noise, measurement errors and stochastic initialization propagate through network layers and components.",
+      "Develop targeted calibration strategies that improve the robustness and trustworthiness of ML systems in real-world use.",
+      "Paper submitted: 'Shrink at the source', a loss derived from memorization mechanics for learning with real label noise.",
+      "Teaching assistant for Internet of Things, Cyber-Physical Systems and Intelligent Embedded Systems (course materials, tutorials, thesis supervision)."
+    ],
+    tags: []
+  },
+  {
+    role: "AI Intern", org: "Pervasive Systems Group, University of Twente", url: "https://www.utwente.nl/en/eemcs/ps/",
+    date: "04/2025 – 07/2025", place: "Enschede, Netherlands",
+    topic: "Thesis: iXAI, a web-based application for simplified AI explainability",
+    bullets: [
+      "Designed an XAI abstraction layer that adapts SHAP and Grad-CAM to different model architectures, tasks and data modalities.",
+      "Built a web platform for uploading custom datasets and pretrained models and viewing explanations for 5+ AI task types.",
+      "Integrated LLMs to produce human-friendly descriptions of explanation results."
+    ],
+    tags: ["Python", "Django", "React Native", "TypeScript", "PostgreSQL", "Railway"]
+  },
+  {
+    role: "Research Project (Open Specialization)", org: "Saxion University of Applied Sciences", url: "https://www.saxion.edu/",
+    date: "04/2025 – 07/2025", place: "Deventer, Netherlands",
+    topic: "Object keypoint localization using deep learning and meta-learning",
+    bullets: [
+      "Built an adaptive mobile app that tracks object keypoint movement and adapts to unseen objects with few training samples.",
+      "Integrated the Transformer-based TransPose model with MAML for efficient few-shot adaptation.",
+      "Evaluated keypoint accuracy, tracking performance and inference efficiency on images and video recordings."
+    ],
+    tags: ["Java", "Python", "Android", "Linux"]
+  },
+  {
+    role: "AI Engineer", org: "Bosch Global Software Technologies", url: "https://www.bosch-softwaretechnologies.com/",
+    date: "12/2019 – 12/2023", place: "Ho Chi Minh City, Vietnam",
+    topic: "Real-time driver behavior recognition and drowsiness detection",
+    bullets: [
+      "Collected and prepared a diverse video dataset (day/night, with or without masks, glasses and hats).",
+      "Built video processing and annotation pipelines with OpenCV and the VIA video annotator.",
+      "Trained a Temporal Shift Module (TSM) model for driver behavior classification and drowsiness detection.",
+      "Deployed and integrated the model on an NVIDIA Jetson Nano 2GB, reaching about 87% accuracy with real-time alerts for unsafe behaviors.",
+      "Worked on automotive software, including the Android Open Source Project, native HALs and Android frameworks."
+    ],
+    tags: ["Python", "TensorFlow", "OpenCV", "Jetson Nano", "AOSP"]
+  },
+  {
+    role: "AI Intern", org: "GTOPIA Company", url: "",
+    date: "07/2016 – 05/2017", place: "Ho Chi Minh City, Vietnam",
+    topic: "ECG-based cardiac health diagnosis using deep learning",
+    bullets: [
+      "Investigated ECG signal processing for accurate R-peak detection and cardiac feature extraction.",
+      "Implemented the Pan-Tompkins algorithm for QRS detection.",
+      "Trained an LSTM network for automated classification of cardiac conditions."
+    ],
+    tags: ["Python", "MATLAB", "LSTM"]
+  }
+];
+
+const EDUCATION = [
+  {
+    role: "PhD in Computer Science (Candidate)", org: "University of Twente", url: "https://www.utwente.nl/",
+    date: "09/2025 – Present", place: "Enschede, Netherlands",
+    topic: "Thesis: Efficient Uncertainty Quantification and Calibration Framework for Video-based Vibration Tracking",
+    bullets: [], tags: []
+  },
+  {
+    role: "MSc ICT – Software Engineering", org: "Saxion University of Applied Sciences", url: "https://www.saxion.edu/",
+    date: "09/2024 – 10/2025", place: "Deventer, Netherlands",
+    topic: "Final grade: 7.3 / 10",
+    bullets: [], tags: []
+  },
+  {
+    role: "BSc Electronics & Telecommunications Engineering", org: "University of Science – VNU Ho Chi Minh City", url: "https://hcmus.edu.vn/",
+    date: "09/2014 – 09/2018", place: "Ho Chi Minh City, Vietnam",
+    topic: "Major: Embedded System Engineering · GPA 3.24 / 4",
+    bullets: [], tags: []
+  }
+];
+
+const SKILLS = [
+  { title: "Programming", icon: "fa-solid fa-code", items: ["Python", "C++", "Java", "TypeScript", "MATLAB"] },
+  { title: "ML / DL Frameworks", icon: "fa-solid fa-brain", items: ["PyTorch", "TensorFlow", "ONNX", "Scikit-Learn", "OpenCV"] },
+  { title: "Models & Methods", icon: "fa-solid fa-layer-group", items: ["CNN", "Transformer", "LSTM", "Temporal Shift Module", "Meta-Learning (MAML)", "SHAP / Grad-CAM"] },
+  { title: "Research Areas", icon: "fa-solid fa-flask", items: ["Uncertainty Quantification", "Calibration", "Label Noise", "Explainable AI", "Keypoint Tracking"] },
+  { title: "Data & Backend", icon: "fa-solid fa-database", items: ["Pandas", "NumPy", "MySQL", "PostgreSQL", "Django REST"] },
+  { title: "Embedded & Platforms", icon: "fa-solid fa-microchip", items: ["NVIDIA Jetson", "Android / AOSP", "Native HAL", "Linux"] }
+];
+
+const AWARDS = [
+  { emoji: "🏆", title: "Champion, Bosch Hackathon 2022", org: "Bosch Global Software Technologies", date: "2022",
+    desc: "First prize for Bosch Hackathon Innovation with a drowsiness-detection system that runs a Temporal Shift Module model on an edge device to detect driver behavior while driving." },
+  { emoji: "⭐", title: "Top Performer", org: "Bosch Global Software Technologies", date: "2021",
+    desc: "Recognized as one of the company's top engineers for exceeding goals, boosting productivity with automation tools and coordinating work across multiple locations." },
+  { emoji: "🏅", title: "Spot Award of Department", org: "Bosch Global Software Technologies", date: "2021",
+    desc: "Certificate of appreciation for Q4/2020 for taking main responsibility for, and successfully releasing, the GUI Robustness Engineering Tool." },
+  { emoji: "💡", title: "Top 5, Business Model Innovation Competition", org: "Bosch Global Software Technologies", date: "2020",
+    desc: "Selected in the top 5 with the idea 'Safe-driving assistance system for two-wheelers using Artificial Intelligence'." },
+  { emoji: "🎓", title: "Huawei \"Seeds for the Future\" Scholarship", org: "Huawei Corporation", date: "2018",
+    desc: "One of the top 10 Vietnamese students selected for the program, hosted in Beijing and Shenzhen, China." }
+];
+
+/* =====================================================================
+   RENDERING (no need to edit below)
+   ===================================================================== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const chips = arr => arr && arr.length ? `<div class="chips">${arr.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : "";
+
+// Contact sidebar + contact page buttons
+const contactItems = [
+  CONTACT.email    && { icon: "fa-solid fa-envelope",       label: CONTACT.email,     url: "mailto:" + CONTACT.email },
+  CONTACT.linkedin && { icon: "fa-brands fa-linkedin-in",   label: "LinkedIn",        url: CONTACT.linkedin },
+  CONTACT.github   && { icon: "fa-brands fa-github",        label: "GitHub",          url: CONTACT.github },
+  CONTACT.website  && { icon: "fa-solid fa-globe",          label: "Personal Website", url: CONTACT.website },
+  CONTACT.scholar  && { icon: "fa-solid fa-graduation-cap", label: "Google Scholar",  url: CONTACT.scholar },
+  CONTACT.location && { icon: "fa-solid fa-location-dot",   label: CONTACT.location,  url: "" }
+].filter(Boolean);
+
+document.getElementById("contact-list").innerHTML = contactItems.map(c =>
+  `<li><i class="${c.icon}"></i>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>` : esc(c.label)}</li>`
+).join("");
+
+document.getElementById("contact-buttons").innerHTML = [
+  CONTACT.email    && `<a class="btn primary" href="mailto:${esc(CONTACT.email)}"><i class="fa-solid fa-envelope"></i> Email me</a>`,
+  CONTACT.linkedin && `<a class="btn" href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>`,
+  CONTACT.github   && `<a class="btn" href="${esc(CONTACT.github)}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>`,
+  CONTACT.cv       && `<a class="btn" href="${esc(CONTACT.cv)}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> CV</a>`
+].filter(Boolean).join("");
+
+// Projects
+document.getElementById("project-grid").innerHTML = PROJECTS.map(p => {
+  const thumb = p.image
+    ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" />`
+    : `<i class="${p.icon}"></i>`;
+  const links = (p.links || []).filter(l => l.url).map(l =>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener"><i class="${l.icon || "fa-solid fa-link"}"></i> ${esc(l.label)}</a>`
+  ).join(`<span class="sep">|</span>`);
+  return `
+    <article class="card project">
+      <div class="thumb" style="background:linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]})">
+        ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}${thumb}
+      </div>
+      <h3>${esc(p.title)}</h3>
+      ${links ? `<div class="links">${links}</div>` : ""}
+      <p>${esc(p.desc)}</p>
+      ${chips(p.tags)}
+    </article>`;
+}).join("");
+
+// Experience & education cards
+const xpCard = x => `
+  <article class="card xp">
+    <div class="xp-top">
+      <h3>${esc(x.role)} · ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.org)}<i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : esc(x.org)}</h3>
+      <span class="date">${esc(x.date)}</span>
+    </div>
+    <p class="place">${esc(x.place)}</p>
+    ${x.topic ? `<p class="topic">${esc(x.topic)}</p>` : ""}
+    ${x.bullets.length ? `<ul>${x.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+    ${chips(x.tags)}
+  </article>`;
+document.getElementById("xp-list").innerHTML = EXPERIENCE.map(xpCard).join("");
+document.getElementById("edu-list").innerHTML = EDUCATION.map(xpCard).join("");
+
+// Skills
+document.getElementById("skills-grid").innerHTML = SKILLS.map(s => `
+  <div class="card skill">
+    <h4><i class="${s.icon}"></i>${esc(s.title)}</h4>
+    ${chips(s.items)}
+  </div>`).join("");
+
+// Awards
+document.getElementById("award-list").innerHTML = AWARDS.map(a => `
+  <article class="card award">
+    <h3>${a.emoji} ${esc(a.title)}</h3>
+    <div class="org">${esc(a.org)}</div>
+    <p>${esc(a.desc)}</p>
+    <span class="date">${esc(a.date)}</span>
+  </article>`).join("");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Single-page navigation: show one section at a time, as in the template
+const pages = [...document.querySelectorAll("section.page")];
+const navLinks = [...document.querySelectorAll(".nav-links a:not([data-external])")];
+function showPage() {
+  const id = (location.hash || "#home").slice(1);
+  const target = pages.find(p => p.id === id) || pages[0];
+  pages.forEach(p => p.classList.toggle("active", p === target));
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + target.id));
+  document.querySelector(".nav-links").classList.remove("open");
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+}
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("hashchange", showPage);
+window.addEventListener("load", () => setTimeout(() => window.scrollTo(0, 0), 0));
+showPage();
+</script>
+</body>
+</html>
